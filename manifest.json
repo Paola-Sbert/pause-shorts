@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Pause shorts",
+  "version": "1.0.0",
+  "description": "Pause any youtube shorts window after certain time",
+  "action": {
+    "default_icon": {
+      "48": "images/pause-shorts-48.png",
+      "128": "images/pause-shorts-128.png"
+    }
+  },
+  "icons": {
+    "48": "images/pause-shorts-48.png",
+    "128": "images/pause-shorts-128.png"
+  },
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/shorts/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "js": ["content-script.js"],
+      "matches": ["*://*.youtube.com/shorts/*"]
+    }
+  ]
+}
