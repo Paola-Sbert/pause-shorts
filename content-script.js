@@ -1,5 +1,6 @@
 let isInShorts = false;
 let timerId = null;
+let timerStartTime = null;
 let overlay = null;
 
 function isYTShortsUrl(url) {
@@ -33,13 +34,16 @@ async function startTimer() {
     thresholdMinutes: 5,
   });
   const ms = thresholdMinutes * 60 * 1000;
+  timerStartTime = Date.now();
 
   console.log(`[PauseShorts] Timer started for ${thresholdMinutes} minutes`);
 
   timerId = setTimeout(() => {
+    const elapsedMs = Date.now() - timerStartTime;
+    const elapsedMin = Math.round(elapsedMs / 60000);
     console.log("[PauseShorts] ⏰ Timer completed!");
     pauseVideo();
-    showOverlay(thresholdMinutes);
+    showOverlay(elapsedMin);
   }, ms);
 }
 
@@ -48,6 +52,7 @@ function cancelTimer() {
     destroyOverlay();
     clearTimeout(timerId);
     timerId = null;
+    timerStartTime = null;
     console.log("[PauseShorts] Timer cancelled");
   }
 }
@@ -105,15 +110,16 @@ function createOverlay(minutes) {
   btnSecodnaryOverlay.classList.add("mpt-btn-secondary");
   btnSecodnaryOverlay.innerText = "Cerrar pestaña";
   btnSecodnaryOverlay.addEventListener("click", () => {
-    chrome.runtime.sendMessage({ action: "closeTab" });
+    chrome.runtime
+      .sendMessage({ action: "closeTab" })
+      .catch(() => console.warn("[PauseShorts] Failed to close tab"));
   });
 
-  cardOverlay.append(
-    titleOverlay,
-    bodyOverlay,
-    btnPrimaryOverlay,
-    btnSecodnaryOverlay,
-  );
+  let btnContainer = document.createElement("div");
+  btnContainer.classList.add("mpt-btn-container");
+  btnContainer.append(btnPrimaryOverlay, btnSecodnaryOverlay);
+
+  cardOverlay.append(titleOverlay, bodyOverlay, btnContainer);
 
   let containerOverlay = document.createElement("div");
   containerOverlay.classList.add("mpt-overlay");
@@ -131,7 +137,7 @@ function styledOverlay() {
     style.textContent = `
       .mpt-overlay {
         position: fixed; inset: 0; z-index: 999999;
-        background: rgba(245, 240, 232, 0.95);
+        background: rgba(1, 1, 1, 0.5);
         display: flex; align-items: center; justify-content: center;
         font-family: system-ui, -apple-system, sans-serif;
         animation: mpt-fadeIn 300ms ease;
@@ -143,6 +149,7 @@ function styledOverlay() {
         box-shadow: 0 4px 24px rgba(0,0,0,0.08);
         text-align: center;
       }
+      
       .mpt-title {
         font-size: 24px; font-weight: 600; color: #1A1612;
         margin: 0 0 12px 0;
@@ -151,6 +158,14 @@ function styledOverlay() {
         font-size: 16px; color: #6B5F4E; line-height: 1.6;
         margin: 0 0 32px 0;
       }
+
+      .mpt-btn-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
       .mpt-btn-primary {
         display: block; width: 100%;
         padding: 14px 24px; margin-bottom: 12px;
@@ -171,6 +186,17 @@ function styledOverlay() {
       @keyframes mpt-fadeIn {
         from { opacity: 0; }
         to { opacity: 1; }
+      }
+
+      @media (min-width: 480px) {
+        .mpt-btn-container {
+          flex-direction: row;
+        }
+        .mpt-btn-primary,
+        .mpt-btn-secondary {
+          flex: 1;
+          margin-bottom: 0;
+        }
       }
     `;
 
@@ -203,6 +229,9 @@ function destroyOverlay() {
   overlay = null;
 
   document.removeEventListener("keydown", handleKeydown);
+
+  const style = document.querySelector("#mpt-styles");
+  if (style) style.remove();
 }
 
 handleNavigation();
