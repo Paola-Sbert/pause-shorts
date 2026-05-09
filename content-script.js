@@ -178,6 +178,14 @@ function styledOverlay() {
   }
 }
 
+function handleKeydown(event) {
+  if (event.key === "Escape") {
+    destroyOverlay();
+    resumeVideo();
+    startTimer();
+  }
+}
+
 function showOverlay(minutes) {
   if (overlay) return;
 
@@ -185,12 +193,16 @@ function showOverlay(minutes) {
   overlay = createOverlay(minutes);
 
   document.body.appendChild(overlay);
+
+  document.addEventListener("keydown", handleKeydown);
 }
 
 function destroyOverlay() {
   if (!overlay) return;
   overlay.remove();
   overlay = null;
+
+  document.removeEventListener("keydown", handleKeydown);
 }
 
 handleNavigation();
