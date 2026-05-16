@@ -269,6 +269,36 @@ async function readAccumulated() {
   }
 }
 
+async function writeAccumulated(seconds) {
+  try {
+    await chrome.storage.local.set({
+      accumulatedSeconds: seconds,
+      accumulatedDate,
+    });
+  } catch (error) {
+    console.warn(error);
+  }
+}
+
+async function startHeartbeat() {
+  if (heartbeatId) {
+    clearInterval(heartbeatId);
+    heartbeatId = null;
+  }
+
+  await readAccumulated();
+  heartbeatId = setInterval(() => {
+    accumulatedSeconds += 10;
+    writeAccumulated(accumulatedSeconds);
+  }, 10000);
+}
+
+function stopHeartbeat() {
+  if (heartbeatId) clearInterval(heartbeatId);
+  writeAccumulated(accumulatedSeconds);
+  heartbeatId = null;
+}
+
 handleNavigation();
 
 document.addEventListener("yt-navigate-finish", handleNavigation);
