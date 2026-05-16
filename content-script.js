@@ -303,6 +303,31 @@ function stopHeartbeat() {
   heartbeatId = null;
 }
 
+function formatAccumulatedTime(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+
+  if (minutes <= 0) return "0 minutos";
+
+  if (0 < minutes && minutes < 60) {
+    return minutes === 1 ? `${minutes} minuto` : `${minutes} minutos`;
+  } else if (minutes >= 60) {
+    const hours = Math.floor(minutes / 60);
+    const min = minutes % 60;
+
+    if (min === 0) {
+      return hours === 1 ? `${hours} hora` : `${hours} horas`;
+    } else if (min === 1) {
+      return hours === 1
+        ? `${hours} hora y ${min} minuto`
+        : `${hours} horas y ${min} minuto`;
+    }
+
+    return hours === 1
+      ? `${hours} hora y ${min} minutos`
+      : `${hours} horas y ${min} minutos`;
+  }
+}
+
 handleNavigation();
 
 document.addEventListener("yt-navigate-finish", handleNavigation);
