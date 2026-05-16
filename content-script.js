@@ -44,11 +44,9 @@ async function startTimer() {
   await startHeartbeat();
 
   timerId = setTimeout(() => {
-    const elapsedMs = Date.now() - timerStartTime;
-    const elapsedMin = Math.round(elapsedMs / 60000);
     console.log("[PauseShorts] ⏰ Timer completed!");
     pauseVideo();
-    showOverlay(elapsedMin);
+    showOverlay();
   }, ms);
 }
 
@@ -89,7 +87,7 @@ function pauseVideo() {
   short.pause();
 }
 
-function createOverlay(minutes) {
+function createOverlay(time) {
   let cardOverlay = document.createElement("div");
   cardOverlay.classList.add("mpt-card");
 
@@ -99,8 +97,8 @@ function createOverlay(minutes) {
 
   let bodyOverlay = document.createElement("p");
   bodyOverlay.classList.add("mpt-body");
-  bodyOverlay.innerHTML = `Has estado scrolleando por <strong>${minutes} minutos</strong>.<br>
-      ¿Seguro que quieres seguir?`;
+  bodyOverlay.innerHTML = `Hoy ya viste <strong>${time}</strong> de Shorts.<br>
+      ¿Seguro que quieres continuar?`;
 
   let btnPrimaryOverlay = document.createElement("button");
   btnPrimaryOverlay.classList.add("mpt-btn-primary");
@@ -219,11 +217,12 @@ function handleKeydown(event) {
   }
 }
 
-function showOverlay(minutes) {
+function showOverlay() {
   if (overlay) return;
 
   styledOverlay();
-  overlay = createOverlay(minutes);
+  const time = formatAccumulatedTime(accumulatedSeconds);
+  overlay = createOverlay(time);
 
   document.body.appendChild(overlay);
 
