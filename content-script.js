@@ -24,7 +24,7 @@ function handleNavigation() {
     startTimer();
   } else if (!isShorts && isInShorts) {
     console.log("[PauseShorts] Saliendo de shorts");
-    destroyOverlay();
+    stopHeartbeat();
     cancelTimer();
   }
 
@@ -40,6 +40,8 @@ async function startTimer() {
   timerStartTime = Date.now();
 
   console.log(`[PauseShorts] Timer started for ${thresholdMinutes} minutes`);
+
+  await startHeartbeat();
 
   timerId = setTimeout(() => {
     const elapsedMs = Date.now() - timerStartTime;
@@ -106,6 +108,7 @@ function createOverlay(minutes) {
   btnPrimaryOverlay.addEventListener("click", () => {
     destroyOverlay();
     resumeVideo();
+    stopHeartbeat();
     startTimer();
   });
 
@@ -211,6 +214,7 @@ function handleKeydown(event) {
   if (event.key === "Escape") {
     destroyOverlay();
     resumeVideo();
+    stopHeartbeat();
     startTimer();
   }
 }
