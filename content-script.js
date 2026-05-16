@@ -2,6 +2,9 @@ let isInShorts = false;
 let timerId = null;
 let timerStartTime = null;
 let overlay = null;
+let accumulatedSeconds = 0;
+let accumulatedDate = "";
+let heartbeatId = null;
 
 function isYTShortsUrl(url) {
   if (!url) return;
@@ -137,7 +140,7 @@ function styledOverlay() {
     style.textContent = `
       .mpt-overlay {
         position: fixed; inset: 0; z-index: 999999;
-        background: rgba(1, 1, 1, 0.5);
+        background: rgba(1, 1, 1, 0.7);
         display: flex; align-items: center; justify-content: center;
         font-family: system-ui, -apple-system, sans-serif;
         animation: mpt-fadeIn 300ms ease;
@@ -232,6 +235,38 @@ function destroyOverlay() {
 
   const style = document.querySelector("#mpt-styles");
   if (style) style.remove();
+}
+
+function formatYearMonthDay(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+async function readAccumulated() {
+  try {
+    const today = formatYearMonthDay(new Date());
+    const lastAccumulatedDate =
+      await chrome.storage.local.get("accumulatedDate");
+    const lastAccumulatedSeconds =
+      await chrome.storage.local.get("accumulatedSeconds");
+    accumulatedDate = today;
+
+    if (today !== lastAccumulatedDate.accumulatedDate) {
+      accumulatedSeconds = 0;
+      await chrome.storage.local.set({ accumulatedDate: accumulatedDate });
+      await chrome.storage.local.set({
+        accumulatedSeconds: accumulatedSeconds,
+      });
+    } else {
+      accumulatedSeconds = lastAccumulatedSeconds.accumulatedSeconds;
+    }
+  } catch (error) {
+    accumulatedSeconds = 0;
+    console.warn(error);
+  }
 }
 
 handleNavigation();
