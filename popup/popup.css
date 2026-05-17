@@ -16,6 +16,12 @@ h1 {
   margin-bottom: 16px;
 }
 
+p {
+  font-size: 14px;
+  color: #6B5F4E;
+  margin-bottom: 8px;
+}
+
 .input-group {
   display: flex;
   text-align: center;
