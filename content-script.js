@@ -143,20 +143,21 @@ function styledOverlay() {
         position: fixed; inset: 0; z-index: 999999;
         background: rgba(1, 1, 1, 0.7);
         display: flex; align-items: center; justify-content: center;
-        font-family: system-ui, -apple-system, sans-serif;
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         animation: mpt-fadeIn 300ms ease;
       }
       .mpt-card {
-        background: #FFFAF5;
-        border-radius: 16px; padding: 48px 40px;
+        background: radial-gradient(circle, #FFFAF5 0%, #FDF5E6 100%);
+        border-radius: 24px; padding: 48px 40px;
         max-width: 440px; width: 90%;
-        box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        box-shadow: 0 8px 32px rgba(139, 94, 60, 0.12);
         text-align: center;
+        border: 1px solid rgba(196, 103, 58, 0.15);
       }
       
       .mpt-title {
-        font-size: 24px; font-weight: 600; color: #1A1612;
-        margin: 0 0 12px 0;
+        font-size: 24px; font-weight: 600; color: #8B5E3C;
+        margin: 0 0 12px 0; letter-spacing: 1.5px;
       }
       .mpt-body {
         font-size: 16px; color: #6B5F4E; line-height: 1.6;
@@ -172,21 +173,46 @@ function styledOverlay() {
 
       .mpt-btn-primary {
         display: block; width: 100%;
-        padding: 14px 24px; margin-bottom: 12px;
+        padding: 14px 24px;
         background: #C4673A; color: white;
-        border: none; border-radius: 8px;
-        font-size: 16px; font-weight: 500;
+        border: none; border-radius: 12px;
+        font-size: 16px; font-weight: 600;
         cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
       }
-      .mpt-btn-primary:hover { background: #A85430; }
+      .mpt-btn-primary:hover {
+        background: #A85430;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+      .mpt-btn-primary:active {
+        transform: scale(0.97);
+      }
+      .mpt-btn-primary:focus-visible {
+        outline: 2px solid #C4673A;
+        outline-offset: 3px;
+      }
       .mpt-btn-secondary {
         display: block; width: 100%;
         padding: 14px 24px;
         background: transparent; color: #6B5F4E;
-        border: 1.5px solid #D4C9B8; border-radius: 8px;
-        font-size: 16px; cursor: pointer;
+        border: 1.5px solid #D4C9B8; border-radius: 12px;
+        font-size: 16px; font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
       }
-      .mpt-btn-secondary:hover { border-color: #6B5F4E; }
+      .mpt-btn-secondary:hover {
+        border-color: #6B5F4E;
+        transform: translateY(-1px);
+      }
+      .mpt-btn-secondary:active {
+        transform: scale(0.97);
+      }
+      .mpt-btn-secondary:focus-visible {
+        outline: 2px solid #C4673A;
+        outline-offset: 3px;
+      }
       @keyframes mpt-fadeIn {
         from { opacity: 0; }
         to { opacity: 1; }
@@ -199,7 +225,6 @@ function styledOverlay() {
         .mpt-btn-primary,
         .mpt-btn-secondary {
           flex: 1;
-          margin-bottom: 0;
         }
       }
     `;
