@@ -4,20 +4,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Settings - Pause Shorts</title>
+  <title>Configuración - Pause Shorts</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 
 <body>
   <h1>Configuración</h1>
 
-  <p class="description">Configurá los minutos antes del aviso</p>
+  <p class="description">Elegí cada cuánto querés un recordatorio para descansar</p>
   <div class="input-group">
-    <button id="btn-decrease">−</button>
-    <input type="number" id="custom-timer" min="1" max="120" step="5">
-    <button id="btn-increase">+</button>
+    <button id="btn-decrease" aria-label="Disminuir tiempo">−</button>
+    <input type="number" id="custom-timer" min="1" max="120" step="1" inputmode="numeric" value="5">
+    <button id="btn-increase" aria-label="Aumentar tiempo">+</button>
   </div>
-  <div id="toast-auto-save"></div>
+  <p id="human-readable-timer"></p>
+  <div id="toast-auto-save" role="status" aria-live="polite">
+    Guardado ✨
+  </div>
 
   <script src="popup.js"></script>
 </body>
