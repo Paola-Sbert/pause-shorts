@@ -94,6 +94,7 @@ function createOverlay(time) {
 
   let titleOverlay = document.createElement("h2");
   titleOverlay.classList.add("mpt-title");
+  titleOverlay.id = "mpt-title";
   titleOverlay.innerText = "¿Momento de hacer una pausa?";
 
   let bodyOverlay = document.createElement("p");
@@ -128,6 +129,9 @@ function createOverlay(time) {
 
   let containerOverlay = document.createElement("div");
   containerOverlay.classList.add("mpt-overlay");
+  containerOverlay.setAttribute("role", "dialog");
+  containerOverlay.setAttribute("aria-modal", "true");
+  containerOverlay.setAttribute("aria-labelledby", "mpt-title");
 
   containerOverlay.appendChild(cardOverlay);
   overlay = containerOverlay;
@@ -235,6 +239,13 @@ function styledOverlay() {
   }
 }
 
+function trapFocus(event) {
+  if (overlay && !overlay.contains(event.relatedTarget)) {
+    event.preventDefault();
+    overlayPrimaryBtn.focus();
+  }
+}
+
 function handleKeydown(event) {
   if (event.key === "Tab" && overlay) {
     const focusable = overlay.querySelectorAll(
@@ -273,11 +284,15 @@ function showOverlay() {
   document.body.appendChild(overlay);
   overlayPrimaryBtn.focus();
 
+  // Force focus back into overlay if it somehow escapes (e.g., click behind)
+  overlay.addEventListener("focusout", trapFocus);
+
   document.addEventListener("keydown", handleKeydown);
 }
 
 function destroyOverlay() {
   if (!overlay) return;
+  overlay.removeEventListener("focusout", trapFocus);
   overlay.remove();
   overlay = null;
   overlayPrimaryBtn = null;
