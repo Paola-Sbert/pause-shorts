@@ -2,6 +2,7 @@ let isInShorts = false;
 let timerId = null;
 let timerStartTime = null;
 let overlay = null;
+let overlayPrimaryBtn = null;
 let accumulatedSeconds = 0;
 let accumulatedDate = "";
 let heartbeatId = null;
@@ -130,6 +131,7 @@ function createOverlay(time) {
 
   containerOverlay.appendChild(cardOverlay);
   overlay = containerOverlay;
+  overlayPrimaryBtn = btnPrimaryOverlay;
 
   return containerOverlay;
 }
@@ -234,7 +236,26 @@ function styledOverlay() {
 }
 
 function handleKeydown(event) {
-  if (event.key === "Escape") {
+  if (event.key === "Tab" && overlay) {
+    const focusable = overlay.querySelectorAll(
+      'button, [href], input, select, textarea, [contenteditable], summary, [tabindex]:not([tabindex="-1"])'
+    );
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  if (event.key === "Escape" && overlay) {
+    event.preventDefault();
     destroyOverlay();
     resumeVideo();
     stopHeartbeat();
@@ -250,6 +271,7 @@ function showOverlay() {
   overlay = createOverlay(time);
 
   document.body.appendChild(overlay);
+  overlayPrimaryBtn.focus();
 
   document.addEventListener("keydown", handleKeydown);
 }
@@ -258,6 +280,7 @@ function destroyOverlay() {
   if (!overlay) return;
   overlay.remove();
   overlay = null;
+  overlayPrimaryBtn = null;
 
   document.removeEventListener("keydown", handleKeydown);
 
