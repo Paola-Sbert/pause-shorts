@@ -132,6 +132,7 @@ function createOverlay(time) {
   containerOverlay.setAttribute("role", "dialog");
   containerOverlay.setAttribute("aria-modal", "true");
   containerOverlay.setAttribute("aria-labelledby", "mpt-title");
+  containerOverlay.tabIndex = -1;
 
   containerOverlay.appendChild(cardOverlay);
   overlay = containerOverlay;
@@ -151,6 +152,7 @@ function styledOverlay() {
         display: flex; align-items: center; justify-content: center;
         font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         animation: mpt-fadeIn 300ms ease;
+        outline: none;
       }
       .mpt-card {
         background: radial-gradient(circle, #FFFAF5 0%, #FDF5E6 100%);
@@ -242,7 +244,7 @@ function styledOverlay() {
 function trapFocus(event) {
   if (overlay && !overlay.contains(event.relatedTarget)) {
     event.preventDefault();
-    overlayPrimaryBtn.focus();
+    overlay.focus();
   }
 }
 
@@ -282,7 +284,7 @@ function showOverlay() {
   overlay = createOverlay(time);
 
   document.body.appendChild(overlay);
-  overlayPrimaryBtn.focus();
+  overlay.focus();
 
   // Force focus back into overlay if it somehow escapes (e.g., click behind)
   overlay.addEventListener("focusout", trapFocus);
