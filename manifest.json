@@ -5,14 +5,12 @@
   "description": "Pause any youtube shorts window after certain time",
   "action": {
     "default_icon": {
-      "48": "images/pause-shorts-48.png",
-      "128": "images/pause-shorts-128.png"
+      "128": "images/128.png"
     },
     "default_popup": "popup/popup.html"
-  },
+  }, 
   "icons": {
-    "48": "images/pause-shorts-48.png",
-    "128": "images/pause-shorts-128.png"
+    "128": "images/128.png"
   },
   "permissions": [
     "storage"
